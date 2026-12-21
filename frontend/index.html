@@ -4,9 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>XPrime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true"><i data-lucide="LayoutDashboard"></i></div>
+        <div class="brand-text">XPrime</div>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item active" data-view="dashboard"><i data-lucide="LayoutGrid"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-item" data-view="purchase"><i data-lucide="ShoppingCart"></i><span>Purchase</span></a>
+        <a href="#" class="nav-item" data-view="sale"><i data-lucide="DollarSign"></i><span>Sale</span></a>
+        <a href="#" class="nav-item" data-view="bank"><i data-lucide="Banknote"></i><span>Bank</span></a>
+        <a href="#" class="nav-item" data-view="gst"><i data-lucide="ReceiptTax"></i><span>2A / GST</span><span class="badge">Soon</span></a>
+        <a href="#" class="nav-item" data-view="reports"><i data-lucide="BarChart3"></i><span>Reports</span><span class="badge">Soon</span></a>
+        <a href="#" class="nav-item" data-view="settings"><i data-lucide="Settings"></i><span>Settings</span></a>
+      </nav>
+      <div class="fy-section">
+        <label class="fy-label">Financial Year</label>
+        <select class="fy-select" id="fySelect">
+          <option value="2025-26">2025-26</option>
+          <option value="2024-25">2024-25</option>
+          <option value="2026-27">2026-27</option>
+        </select>
+      </div>
+    </aside>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu"><i data-lucide="Menu"></i></button>
+
+    <header class="header">
+      <div class="search-wrapper">
+        <i data-lucide="Search" class="search-icon"></i>
+        <input type="text" class="search-input" placeholder="Search anything..." />
+      </div>
+
+      <div class="header-center">
+        <div class="client-switcher">
+          <button class="client-btn" id="clientBtn" aria-expanded="false">
+            <span class="client-name" id="clientName">Abhishek Trading Co.</span>
+            <i data-lucide="ChevronDown" class="client-arrow"></i>
+          </button>
+          <div class="client-dropdown" id="clientDropdown">
+            <div class="client-dropdown-item active">Abhishek Trading Co.</div>
+            <div class="client-dropdown-item">Suhagan Saree Center</div>
+            <div class="client-dropdown-divider"></div>
+            <div class="client-dropdown-item add-client" id="addClientItem">+ Add Client</div>
+          </div>
+        </div>
+
+        <div class="bridge-status" id="bridgeStatus">
+          <span class="bridge-dot"></span>
+          <span>Bridge: Offline</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i data-lucide="Moon"></i></button>
+          <button class="icon-btn" id="settingsHeaderBtn" aria-label="Settings"><i data-lucide="Settings"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <div class="page-container" id="pageContainer"></div>
+    </main>
+  </div>
+
+  <script src="modules/purchase.js"></script>
+  <script src="modules/sale.js"></script>
+  <script src="modules/bank.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
