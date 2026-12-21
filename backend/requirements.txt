@@ -4,3 +4,5 @@ pydantic
 pandas
 openpyxl
 python-multipart
+requests
+python-dotenv

@@ -78,18 +78,19 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
-.brand-icon {
+.brand-logo {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent-indigo), var(--accent-blue));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
   box-shadow: 0 3px 8px rgba(99, 102, 241, 0.3);
 }
-.brand-icon i { width: 18px; height: 18px; }
+.brand-logo-svg {
+  width: 20px;
+  height: 20px;
+}
 
 .brand-text {
   font-size: 1.25rem;
@@ -614,11 +615,89 @@ body {
   .kpi-grid { grid-template-columns: 1fr; }
 }
 
+/* ============ Sale Module Styles ============ */
+.sale-view {
+  width: 100%;
+  padding: 0 4px 40px;
+}
+
+.sale-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.sale-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sale-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.sale-client {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+/* Logic controls grid */
+.logic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.logic-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.logic-item input { accent-color: var(--accent-indigo); width: 16px; height: 16px; }
+
+/* Feasibility checker */
+.feat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.feat-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.feat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.feat-status.status-synced { color: #22c55e; }
+.feat-status.status-draft { color: var(--accent-indigo); }
+.feat-status.status-queued { color: var(--accent-amber); }
+
+
 /* ============ Purchase Module Styles ============ */
 
 .purchase-view {
-  max-width: 1100px;
-  margin: 0 auto;
+  width: 100%;
   padding: 0 4px 40px;
 }
 
@@ -1246,3 +1325,75 @@ body {
   .form-actions { flex-direction: column; }
   .btn-primary, .btn-secondary, .btn-danger { width: 100%; justify-content: center; }
 }
+
+/* ============ Bank Module Styles ============ */
+
+.bank-view {
+  width: 100%;
+  padding: 0 4px 40px;
+}
+
+.bank-header-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.bank-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bank-header h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.bank-client {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.bank-ledger-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bank-ledger-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.bank-table-card {
+  margin-top: 0;
+}
+
+.bank-summary {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
